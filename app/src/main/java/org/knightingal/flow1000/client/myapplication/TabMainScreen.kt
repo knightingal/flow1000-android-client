@@ -26,7 +26,6 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
@@ -84,7 +83,6 @@ class TabMainScreen(
     }) { contentPadding ->
       Column(modifier = Modifier.padding(contentPadding)) {
         val pagerState: PagerState = rememberPagerState(pageCount = { 3 })
-//        Log.d("TabMainScreen", "pagerState.currentPage: ${pagerState.currentPage}, pagerState.currentPageOffsetFraction: ${pagerState.currentPageOffsetFraction}")
         val coroutineScope = rememberCoroutineScope()
         PrimaryTabRowExt(selectedTabIndex = pagerState.currentPage, pageOffsetFraction = pagerState.currentPageOffsetFraction) {
           Destination.entries.forEachIndexed { index, destination ->
