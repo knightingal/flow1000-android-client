@@ -47,10 +47,6 @@
                 android:name=".myapplication.SectionImageListActivity"
                 android:label="@string/title_activity_list"/>
         <activity
-                android:name=".myapplication.PicContentActivity"
-                android:label="@string/title_activity_xrx"
-                android:theme="@android:style/Theme.Holo.NoActionBar.Fullscreen"/>
-        <activity
                 android:name=".myapplication.AboutActivity"
                 android:exported="true"
                 android:label="@string/title_activity_setting"/>

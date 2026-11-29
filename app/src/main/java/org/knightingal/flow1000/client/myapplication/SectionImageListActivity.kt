@@ -108,10 +108,6 @@ class SectionImageListActivity : AppCompatActivity(){
     }
 
     fun startPicContentActivity(imgList: Array<String?>?, position: Int) {
-        val intent = Intent(this, PicContentActivity::class.java)
-        intent.putExtra("imgArray", imgList)
-        intent.putExtra("position", position)
-        launcher.launch(intent)
     }
 
 

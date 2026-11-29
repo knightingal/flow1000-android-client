@@ -4,11 +4,7 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.google.gson.annotations.SerializedName
 
-//import com.fasterxml.jackson.annotation.JsonIgnoreProperties
-//import com.fasterxml.jackson.annotation.JsonProperty
-
 @Entity
-//@JsonIgnoreProperties(ignoreUnknown = true)
 data class PicSectionBean (
     @SerializedName("name")
     var name: String,
