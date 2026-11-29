@@ -9,11 +9,9 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.room.Room
-import org.knightingal.flow1000.client.beans.PicSectionData
 import org.knightingal.flow1000.client.dao.PicInfoDao
 import org.knightingal.flow1000.client.dao.PicSectionDao
 import org.knightingal.flow1000.client.dao.UpdateStampDao
-import org.knightingal.flow1000.client.listAdapters.PicSectionListAdapter
 import org.knightingal.flow1000.client.databinding.FragmentPendingBinding
 import org.knightingal.flow1000.client.util.AppDataBase
 
@@ -43,10 +41,6 @@ class PendingFragment : Fragment(){
         updateStampDao = db.updateStampDao()
     }
 
-    private lateinit var picSectionListAdapter: PicSectionListAdapter
-
-    private var picSectionDataList: MutableList<PicSectionData> = mutableListOf()
-
     private lateinit var pendingListView: RecyclerView
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -60,11 +54,6 @@ class PendingFragment : Fragment(){
 
         val mLayoutManager: RecyclerView.LayoutManager = LinearLayoutManager(context)
         pendingListView.layoutManager = mLayoutManager
-
-        picSectionListAdapter = PicSectionListAdapter(requireContext())
-        picSectionListAdapter.setDataArray(picSectionDataList)
-        picSectionListAdapter.setDisplayProcessCount(true)
-        pendingListView.adapter = picSectionListAdapter
 
         return root
     }
