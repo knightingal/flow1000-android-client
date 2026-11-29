@@ -1,3 +1,6 @@
+/**
+ * Copyright (C) 2026 Knightingal
+ */
 package org.knightingal.flow1000.client.myapplication
 
 import android.annotation.SuppressLint
