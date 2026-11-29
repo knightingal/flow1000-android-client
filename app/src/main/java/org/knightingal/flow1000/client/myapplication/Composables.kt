@@ -3,6 +3,7 @@
  */
 package org.knightingal.flow1000.client.myapplication
 
+import android.annotation.SuppressLint
 import android.os.Environment
 import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.animation.SharedTransitionScope
@@ -255,6 +256,7 @@ fun PendingItem(text: String, process: Int, total: Int) {
 fun PrimaryTabRowExt(
   selectedTabIndex: Int,
   pageOffsetFraction: Float = 0f,
+  @SuppressLint("ModifierParameter")
   modifier: Modifier = Modifier,
   containerColor: Color = TabRowDefaults.primaryContainerColor,
   contentColor: Color = TabRowDefaults.primaryContentColor,
@@ -386,8 +388,6 @@ interface TabIndicatorScopeExt {
   /**
    * A layout modifier that provides tab positions, this can be used to animate and layout a
    * TabIndicator depending on size, position, and content size of each Tab.
-   *
-   * @sample androidx.compose.material3.samples.FancyAnimatedIndicatorWithModifier
    */
   fun Modifier.tabIndicatorLayout(
     measure:
