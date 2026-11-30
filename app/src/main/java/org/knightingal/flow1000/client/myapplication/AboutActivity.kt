@@ -79,7 +79,6 @@ class AboutActivity : AppCompatActivity() {
             throw RuntimeException(e)
         }
 
-//        val mapper = jacksonObjectMapper()
         imageView.setOnClickListener {
             val pendingUrl = "${PROTOCOL_PREFIX}://${SERVER_IP}:${SERVER_PORT}/apkConfig/newest/package/${packageName}"
             MainScope().launch {
@@ -120,8 +119,6 @@ class AboutActivity : AppCompatActivity() {
             }
         }
     }
-
-
 
     private fun openAPKFile() {
         val mimeDefault = "application/vnd.android.package-archive"
