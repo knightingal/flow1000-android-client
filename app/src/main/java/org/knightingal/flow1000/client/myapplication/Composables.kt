@@ -64,6 +64,7 @@ import org.knightingal.flow1000.client.R
 import org.knightingal.flow1000.client.myapplication.ui.theme.Flow1000clientTheme
 import org.knightingal.flow1000.client.util.EnvArgs.Companion.PROTOCOL_PREFIX
 import java.io.File
+import kotlin.math.min
 
 interface CardCover<T> {
   val width: Int
@@ -291,20 +292,17 @@ internal class TabIndicatorOffsetNode(
       return layout(0, 0) {}
     }
     val progress: Float = selectedTabIndex + pageOffsetFraction
-    val low = progress.toInt()
-    var high = low + 1
-    if (high >= tabPositionsState.value.size) {
-      high = low
-    }
-    val percentage: Float = progress - low
+    val leftTabIndex = progress.toInt()
+    val rightTabIndex = min(leftTabIndex + 1, tabPositionsState.value.size - 1)
+    val percentage: Float = progress - leftTabIndex
 
-    val lowWidth = tabPositionsState.value[low].contentWidth
-    val highWidth = tabPositionsState.value[high].contentWidth
-    val indicatorWidth = lowWidth + ((highWidth - lowWidth) * percentage)
+    val leftContentWidth = tabPositionsState.value[leftTabIndex].contentWidth
+    val rightContentWidth = tabPositionsState.value[rightTabIndex].contentWidth
+    val indicatorWidth = leftContentWidth + ((rightContentWidth - leftContentWidth) * percentage)
 
-    val lowOffset = tabPositionsState.value[low].left
-    val highOffset = tabPositionsState.value[high].left
-    val indicatorOffset = lowOffset + ((highOffset - lowOffset) * percentage)
+    val leftTabOffset = tabPositionsState.value[leftTabIndex].left
+    val rightTabOffset = tabPositionsState.value[rightTabIndex].left
+    val indicatorOffset = leftTabOffset + ((rightTabOffset - leftTabOffset) * percentage)
 
     val offset: Dp = indicatorOffset
     val width: Dp = indicatorWidth
