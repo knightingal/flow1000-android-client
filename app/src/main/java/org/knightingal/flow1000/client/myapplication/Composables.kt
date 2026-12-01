@@ -5,6 +5,7 @@ package org.knightingal.flow1000.client.myapplication
 
 import android.annotation.SuppressLint
 import android.os.Environment
+import android.util.Log
 import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.animation.fadeIn
@@ -431,8 +432,7 @@ private fun TabRowImplExt(
         val tabPositions = mutableStateOf<(List<TabPositionExt>)>(listOf())
 
         override fun Modifier.tabIndicatorLayout(
-          measure:
-          MeasureScope.(
+          measure: MeasureScope.(
             Measurable,
             Constraints,
             List<TabPositionExt>,
@@ -509,12 +509,14 @@ private fun TabRowImplExt(
       val dividerPlaceables =
         dividerMeasurables.fastMap { it.measure(constraints.copy(minHeight = 0)) }
 
+      val indicatorWidth = tabWidth
+
       val indicatorPlaceables =
         indicatorMeasurables.fastMap {
           it.measure(
             constraints.copy(
-              minWidth = tabWidth,
-              maxWidth = tabWidth,
+              minWidth = indicatorWidth,
+              maxWidth = indicatorWidth,
               minHeight = 0,
               maxHeight = tabRowHeight
             )
@@ -529,6 +531,7 @@ private fun TabRowImplExt(
         dividerPlaceables.fastForEach { placeable ->
           placeable.placeRelative(0, tabRowHeight - placeable.height)
         }
+        Log.d("TabRowImplExt", "indicatorPlaceables.size: ${indicatorPlaceables.size}")
 
         indicatorPlaceables.fastForEach { it.placeRelative(0, tabRowHeight - it.height) }
       }
