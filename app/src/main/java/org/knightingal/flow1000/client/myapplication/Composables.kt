@@ -66,6 +66,8 @@ import org.knightingal.flow1000.client.R
 import org.knightingal.flow1000.client.myapplication.ui.theme.Flow1000clientTheme
 import org.knightingal.flow1000.client.util.EnvArgs.Companion.PROTOCOL_PREFIX
 import java.io.File
+import kotlin.math.cos
+import kotlin.math.sin
 
 interface CardCover<T> {
   val width: Int
@@ -301,8 +303,8 @@ internal class TabIndicatorOffsetNode(
     val start = positions[leftTabIndex]
     val end = positions[rightTabIndex]
 
-    val leftFraction: Float = fraction
-    val rightFraction: Float = fraction
+    val leftFraction: Float = 1 - cos(fraction * Math.PI / 2).toFloat()
+    val rightFraction: Float = sin(fraction * Math.PI / 2).toFloat()
 
     val startLeft = start.indicatorLeft()
     val endLeft = end.indicatorLeft()
