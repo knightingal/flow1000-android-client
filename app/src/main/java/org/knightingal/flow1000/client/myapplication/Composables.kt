@@ -55,6 +55,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.util.fastFold
 import androidx.compose.ui.util.fastForEach
 import androidx.compose.ui.util.fastForEachIndexed
@@ -65,7 +66,6 @@ import org.knightingal.flow1000.client.R
 import org.knightingal.flow1000.client.myapplication.ui.theme.Flow1000clientTheme
 import org.knightingal.flow1000.client.util.EnvArgs.Companion.PROTOCOL_PREFIX
 import java.io.File
-import kotlin.math.min
 
 interface CardCover<T> {
   val width: Int
@@ -289,37 +289,40 @@ internal class TabIndicatorOffsetNode(
     measurable: Measurable,
     constraints: Constraints
   ): MeasureResult {
-    if (tabPositionsState.value.isEmpty()) {
+    val positions = tabPositionsState.value
+    if (positions.isEmpty()) {
       return layout(0, 0) {}
     }
-    val progress: Float = selectedTabIndex + pageOffsetFraction
+    val progress: Float = (selectedTabIndex + pageOffsetFraction).coerceIn(0f, positions.lastIndex.toFloat())
     val leftTabIndex = progress.toInt()
-    val rightTabIndex = min(leftTabIndex + 1, tabPositionsState.value.size - 1)
-    val percentage: Float = progress - leftTabIndex
+    val rightTabIndex = minOf(leftTabIndex + 1, positions.lastIndex)
+    val fraction: Float = progress - leftTabIndex
 
-    val leftContentWidth = tabPositionsState.value[leftTabIndex].contentWidth
-    val rightContentWidth = tabPositionsState.value[rightTabIndex].contentWidth
-    val indicatorWidth = leftContentWidth + ((rightContentWidth - leftContentWidth) * percentage)
+    val start = positions[leftTabIndex]
+    val end = positions[rightTabIndex]
 
-    val leftTabOffset = tabPositionsState.value[leftTabIndex].left
-    val rightTabOffset = tabPositionsState.value[rightTabIndex].left
-    val indicatorOffset = leftTabOffset + ((rightTabOffset - leftTabOffset) * percentage)
+    val leftFraction: Float = fraction
+    val rightFraction: Float = fraction
 
-    val offset: Dp = indicatorOffset
-    val width: Dp = indicatorWidth
+    val startLeft = start.indicatorLeft()
+    val endLeft = end.indicatorLeft()
+    val startRight = startLeft + start.indicatorWidth()
+    val endRight = endLeft + end.indicatorWidth()
 
-    val placeable =
-      measurable.measure(
-        constraints.copy(minWidth = width.roundToPx(), maxWidth = width.roundToPx())
-      )
+    val leftPx = lerp(startLeft, endLeft, leftFraction).roundToPx()
+    val rightPx = lerp(startRight, endRight, rightFraction).roundToPx()
+    val widthPx = (rightPx - leftPx).coerceAtLeast(0)
+
+    val placeable = measurable.measure(
+      constraints.copy(minWidth = widthPx, maxWidth = widthPx)
+    )
 
     val result = layout(
-      width = placeable.width,
+      width = constraints.maxWidth,
       height = placeable.height,
-      placementBlock = {
-        placeable.place(offset.roundToPx(), 0)
-      }
-    )
+    ) {
+      placeable.place(leftPx, 0)
+    }
     return result
   }
 }
@@ -354,6 +357,10 @@ internal data class TabIndicatorModifier(
 
 @Immutable
 class TabPositionExt internal constructor(val left: Dp, val width: Dp, val contentWidth: Dp) {
+
+  fun indicatorLeft(): Dp = left + (width - contentWidth) / 2
+
+  fun indicatorWidth(): Dp = contentWidth
 
   val right: Dp
     get() = left + width
