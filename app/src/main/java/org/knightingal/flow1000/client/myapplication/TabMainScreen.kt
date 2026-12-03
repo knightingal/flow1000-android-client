@@ -36,10 +36,14 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableIntState
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -86,12 +90,19 @@ class TabMainScreen(
     }) { contentPadding ->
       Column(modifier = Modifier.padding(contentPadding)) {
         val pagerState: PagerState = rememberPagerState(pageCount = { 3 })
+        val targetIndex: MutableIntState = remember { mutableIntStateOf(0) }
         val coroutineScope = rememberCoroutineScope()
-        PrimaryTabRowExt(selectedTabIndex = pagerState.currentPage, pageOffsetFraction = pagerState.currentPageOffsetFraction) {
+        Log.d("TabMainScreen", "Current page: ${pagerState.currentPage}, Offset fraction: ${pagerState.currentPageOffsetFraction}, Target index: ${targetIndex.intValue}")
+        PrimaryTabRowExt(
+          selectedTabIndex = pagerState.currentPage,
+          targetIndex = targetIndex.intValue,
+          pageOffsetFraction = pagerState.currentPageOffsetFraction
+        ) {
           Destination.entries.forEachIndexed { index, destination ->
             Tab(
               selected = pagerState.currentPage == index,
               onClick = {
+                targetIndex.intValue = index
                 coroutineScope.launch {
                   pagerState.animateScrollToPage(index)
                 }

@@ -259,6 +259,7 @@ fun PendingItem(text: String, process: Int, total: Int) {
 @Composable
 fun PrimaryTabRowExt(
   selectedTabIndex: Int,
+  targetIndex: Int,
   pageOffsetFraction: Float = 0f,
   @SuppressLint("ModifierParameter")
   modifier: Modifier = Modifier,
