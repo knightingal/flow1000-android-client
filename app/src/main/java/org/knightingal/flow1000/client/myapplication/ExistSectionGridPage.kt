@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import kotlinx.serialization.Serializable
+import org.knightingal.flow1000.client.beans.PicSectionBean
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 class ExistSectionGridPage(
@@ -74,7 +75,7 @@ class ExistSectionGridPage(
           horizontalArrangement = Arrangement.spacedBy(4.dp),
           modifier = Modifier.fillMaxSize(),
         ) {
-          items(existSectionList) { picSectionBean ->
+          items(existSectionList) { picSectionBean: PicSectionBean ->
             Box(
               modifier = Modifier.fillMaxWidth(),
             ) {

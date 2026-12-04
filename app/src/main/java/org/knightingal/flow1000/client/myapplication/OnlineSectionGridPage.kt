@@ -148,7 +148,7 @@ class OnlineSectionGridPage(
           horizontalArrangement = Arrangement.spacedBy(4.dp),
           modifier = Modifier.fillMaxSize().padding(horizontal = 4.dp, vertical = 0.dp),
         ) {
-          items(pinIndexList) { picIndex ->
+          items(pinIndexList) { picIndex: PicSectionBean ->
             val cover = OnlineSectionCover(
               name = picIndex.name,
               width = picIndex.coverWidth,
