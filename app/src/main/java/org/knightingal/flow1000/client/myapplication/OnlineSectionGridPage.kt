@@ -161,6 +161,7 @@ class OnlineSectionGridPage(
               albumCover = cover,
               sharedTransitionScope = sharedTransitionScope,
               animatedContentScope = animatedContentScope,
+              sharedKey = "section_${picIndex.id}",
               edit = false,
               appendContent = {
                 Row {
