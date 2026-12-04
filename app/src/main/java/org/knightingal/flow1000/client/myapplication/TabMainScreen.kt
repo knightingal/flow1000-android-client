@@ -228,7 +228,7 @@ class TabMainScreen(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         modifier = Modifier.fillMaxSize(),
       ) {
-        items(albumCoverList) { picSectionBean ->
+        items(albumCoverList) { albumCover ->
           Box(
             modifier = Modifier.fillMaxWidth(),
           ) {
@@ -236,14 +236,14 @@ class TabMainScreen(
               sharedTransitionScope = sharedTransitionScope,
               animatedContentScope = animatedContentScope,
               albumCover = ExistAlbumCover(
-                name = picSectionBean.album ?: "",
-                coverWidth = picSectionBean.coverWidth,
-                coverHeight = picSectionBean.coverHeight,
-                cover = "${picSectionBean.name}/${picSectionBean.cover ?: ""}"
+                name = albumCover.album ?: "",
+                coverWidth = albumCover.coverWidth,
+                coverHeight = albumCover.coverHeight,
+                cover = "${albumCover.name}/${albumCover.cover ?: ""}"
               ),
-              sharedKey = "album_${picSectionBean.album}"
+              sharedKey = "album_${albumCover.album}"
             ) {
-              navController.navigate(ExistSectionGridPage.ExistAlbumCoverScreenRoute(album = picSectionBean.album!!))
+              navController.navigate(ExistSectionGridPage.ExistAlbumCoverScreenRoute(album = albumCover.album!!))
             }
           }
         }
