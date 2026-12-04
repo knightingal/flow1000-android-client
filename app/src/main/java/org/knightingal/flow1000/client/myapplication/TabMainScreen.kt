@@ -12,6 +12,8 @@ import android.os.IBinder
 import android.util.Log
 import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.animation.SharedTransitionScope
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -104,7 +106,10 @@ class TabMainScreen(
               onClick = {
                 targetIndex.intValue = index
                 coroutineScope.launch {
-                  pagerState.animateScrollToPage(index)
+                  pagerState.animateScrollToPage(
+                    index,
+                    animationSpec = spring(stiffness = Spring.StiffnessVeryLow)
+                  )
                 }
               },
               text = {
