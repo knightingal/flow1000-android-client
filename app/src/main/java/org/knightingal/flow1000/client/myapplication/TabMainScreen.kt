@@ -170,7 +170,7 @@ class TabMainScreen(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         modifier = Modifier.fillMaxSize(),
       ) {
-        items(albumConfigListState) { albumConfig ->
+        items(albumConfigListState) { albumConfig: AlbumConfig ->
           Box(
             modifier = Modifier.fillMaxWidth(),
           ) {
