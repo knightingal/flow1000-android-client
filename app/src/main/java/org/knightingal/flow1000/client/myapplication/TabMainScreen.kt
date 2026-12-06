@@ -190,7 +190,7 @@ class TabMainScreen(
                 coverHeight = albumConfig.coverSection.coverHeight,
                 coverUri = coverUri
               ),
-              sharedKey = "album_${albumConfig.name}"
+//              sharedKey = "album_${albumConfig.name}"
             ) {
               navController.navigate(OnlineSectionGridPage.OnlineSectionGridScreenRoute(
                 album = albumConfig.name,

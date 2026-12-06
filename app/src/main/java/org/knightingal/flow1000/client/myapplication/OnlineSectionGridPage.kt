@@ -8,8 +8,6 @@ import android.os.IBinder
 import android.util.Log
 import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.animation.SharedTransitionScope
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -126,16 +124,15 @@ class OnlineSectionGridPage(
       )
     }) { contentPadding ->
       Box(
-        modifier = with(sharedTransitionScope) {
-          Modifier
-            .sharedBounds(
-              sharedContentState = sharedTransitionScope.rememberSharedContentState("album_${album}"),
-              animatedVisibilityScope = animatedContentScope,
-              enter = fadeIn(),
-              exit = fadeOut(),
-            )
-            .padding(contentPadding)
-        },
+//        modifier = with(sharedTransitionScope) {
+//          Modifier
+//            .sharedBounds(
+//              sharedContentState = sharedTransitionScope.rememberSharedContentState("album_${album}"),
+//              animatedVisibilityScope = animatedContentScope,
+//            )
+//            .padding(contentPadding)
+//        },
+        modifier = Modifier.padding(contentPadding),
         contentAlignment = Alignment.Center
       ) {
         val lazyStaggeredGridState = rememberLazyStaggeredGridState()
@@ -161,7 +158,7 @@ class OnlineSectionGridPage(
               albumCover = cover,
               sharedTransitionScope = sharedTransitionScope,
               animatedContentScope = animatedContentScope,
-              sharedKey = "section_${picIndex.id}",
+//              sharedKey = "section_${picIndex.id}",
               edit = false,
               appendContent = {
                 Row {
