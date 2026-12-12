@@ -220,5 +220,7 @@ dependencies {
     implementation("io.github.awxkee:avif-coder-coil:3.0.0") // or any version above picker from release tags
     implementation(libs.androidx.compose.foundation.layout)
 
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
+
 
 }
