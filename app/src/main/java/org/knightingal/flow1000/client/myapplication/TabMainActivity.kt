@@ -68,8 +68,8 @@ class TabMainActivity : ComponentActivity() {
             this@SharedTransitionLayout,
             this@composable
           ).OnlineSectionGridScreen(
-            route.album,
-            route.albumSourcePath
+            route.albumConfig.name,
+            route.albumConfig.sourcePath
           )
         }
         composable<OnlineSectionImageListPage.OnlineSectionImageListScreenRoute> {

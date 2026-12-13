@@ -48,6 +48,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
+import org.knightingal.flow1000.client.beans.AlbumConfig
 import org.knightingal.flow1000.client.beans.PicSectionBean
 import org.knightingal.flow1000.client.beans.PicSectionData
 import org.knightingal.flow1000.client.services.DownloadService
@@ -61,7 +62,7 @@ class OnlineSectionGridPage(
   val animatedContentScope: AnimatedContentScope
 ) {
   @Serializable
-  data class OnlineSectionGridScreenRoute(val album: String, val albumSourcePath: String)
+  data class OnlineSectionGridScreenRoute(val albumConfig: AlbumConfig)
 
   suspend fun subscribeSectionById(id: Long) {
     val stringUrl = "${PROTOCOL_PREFIX}//${SERVER_IP}:${SERVER_PORT}/local1000/downloadSection?id=${id}"

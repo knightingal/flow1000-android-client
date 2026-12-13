@@ -3,8 +3,10 @@ package org.knightingal.flow1000.client.beans
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.Serializable
 
 @Entity
+@Serializable
 data class PicSectionBean (
     @SerializedName("name")
     var name: String,

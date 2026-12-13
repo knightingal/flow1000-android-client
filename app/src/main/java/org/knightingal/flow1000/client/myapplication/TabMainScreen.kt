@@ -193,8 +193,9 @@ class TabMainScreen(
 //              sharedKey = "album_${albumConfig.name}"
             ) {
               navController.navigate(OnlineSectionGridPage.OnlineSectionGridScreenRoute(
-                album = albumConfig.name,
-                albumSourcePath = albumConfig.sourcePath
+//                album = albumConfig.name,
+//                albumSourcePath = albumConfig.sourcePath
+                albumConfig
               ))
             }
           }
