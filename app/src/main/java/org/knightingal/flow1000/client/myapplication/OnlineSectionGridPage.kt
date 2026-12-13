@@ -37,7 +37,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavHostController
 import com.google.gson.Gson
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -57,7 +56,7 @@ import org.knightingal.flow1000.client.util.EnvArgs.Companion.SERVER_IP
 import org.knightingal.flow1000.client.util.EnvArgs.Companion.SERVER_PORT
 
 class OnlineSectionGridPage(
-  val navController: NavHostController,
+  val backStack: MutableList<Any>,
   val sharedTransitionScope: SharedTransitionScope,
   val animatedContentScope: AnimatedContentScope
 ) {
@@ -104,20 +103,19 @@ class OnlineSectionGridPage(
   @OptIn(ExperimentalMaterial3Api::class)
   @Composable
   fun OnlineSectionGridScreen(
-    album: String,
-    albumSourcePath: String
+    albumConfig: AlbumConfig,
   ) {
     val ctx = LocalContext.current
     val pinIndexList = remember { mutableStateListOf<PicSectionBean>() }
     LaunchedEffect(Unit) {
       CoroutineScope(Dispatchers.IO).launch {
-        pinIndexList.addAll(fetchSectionIndexList(album))
+        pinIndexList.addAll(fetchSectionIndexList(albumConfig.name))
       }
     }
 
     Scaffold(modifier = Modifier.fillMaxSize(), topBar = {
       TopAppBar(
-        title = { Text(album) },
+        title = { Text(albumConfig.name) },
         colors = topAppBarColors(
           containerColor = MaterialTheme.colorScheme.primaryContainer,
           titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -151,7 +149,7 @@ class OnlineSectionGridPage(
               name = picIndex.name,
               width = picIndex.coverWidth,
               height = picIndex.coverHeight,
-              coverUri = "${PROTOCOL_PREFIX}//${SERVER_IP}:${SERVER_PORT}/linux1000/${albumSourcePath}/${picIndex.name}/${
+              coverUri = "${PROTOCOL_PREFIX}//${SERVER_IP}:${SERVER_PORT}/linux1000/${albumConfig.sourcePath}/${picIndex.name}/${
                 picIndex.cover?.replace(".bin", "")
               }"
             )
@@ -167,7 +165,7 @@ class OnlineSectionGridPage(
                     scheduleDownloadSectionTask(ctx, picIndex)
                     CoroutineScope(Dispatchers.IO).launch {
                       subscribeSectionById(picIndex.id)
-                      fetchSectionIndexList(album).let { newList ->
+                      fetchSectionIndexList(albumConfig.name).let { newList ->
                         pinIndexList.clear()
                         pinIndexList.addAll(newList)
                       }
@@ -187,11 +185,10 @@ class OnlineSectionGridPage(
                 }
               }
             ) {
-              navController.navigate(
-                route = OnlineSectionImageListPage.OnlineSectionImageListScreenRoute(
-                  picIndex.name,
-                  picIndex.id,
-                  albumSourcePath
+              backStack.add(OnlineSectionImageListPage.OnlineSectionImageListScreenRoute(
+                picIndex.name,
+                picIndex.id,
+                albumConfig.sourcePath
                 )
               )
             }

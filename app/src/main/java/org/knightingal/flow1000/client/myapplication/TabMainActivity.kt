@@ -6,15 +6,17 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.navigation.NavHostController
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
-import androidx.navigation.toRoute
+import androidx.navigation3.runtime.NavEntry
+import androidx.navigation3.ui.LocalNavAnimatedContentScope
+import androidx.navigation3.ui.NavDisplay
 import org.knightingal.flow1000.client.myapplication.ui.theme.Flow1000clientTheme
 
+data object Flow1000Home
 
 class TabMainActivity : ComponentActivity() {
 
@@ -33,57 +35,69 @@ class TabMainActivity : ComponentActivity() {
   fun NavigationTab(
     modifier: Modifier = Modifier,
   ) {
+    val backStack = remember { mutableStateListOf<Any>(Flow1000Home) }
     SharedTransitionLayout {
-      val navController: NavHostController = rememberNavController()
-      NavHost(
-        navController, startDestination = "flow1000Home",
-      ) {
-        composable("flow1000Home") {
-          TabMainScreen(navController,
-            this@SharedTransitionLayout,
-            this@composable
-          ).MainScreen(
-            modifier = modifier,
-          )
+      NavDisplay(
+        backStack = backStack,
+        onBack = { backStack.removeLastOrNull() },
+        entryProvider = { key ->
+          when (key) {
+            is Flow1000Home -> NavEntry(key) {
+              TabMainScreen(
+                backStack = backStack,
+                sharedTransitionScope = this@SharedTransitionLayout,
+                animatedContentScope = LocalNavAnimatedContentScope.current
+              ).MainScreen(
+                modifier = modifier,
+              )
+            }
+            is ExistSectionGridPage.ExistAlbumCoverScreenRoute -> NavEntry(key) {
+              ExistSectionGridPage(
+                backStack = backStack,
+                sharedTransitionScope = this@SharedTransitionLayout,
+                animatedContentScope = LocalNavAnimatedContentScope.current
+              ).ExistAlbumCoverScreen(
+                album = key.album
+              )
+            }
+
+            is SectionImageListPage.SectionImageListScreenRoute -> NavEntry(key) {
+              SectionImageListPage(
+                sharedTransitionScope = this@SharedTransitionLayout,
+                animatedContentScope = LocalNavAnimatedContentScope.current
+              ).SectionImageListScreen(
+                sectionName = key.sectionName,
+                sectionId = key.sectionId
+              )
+            }
+
+            is OnlineSectionGridPage.OnlineSectionGridScreenRoute -> NavEntry(key) {
+              OnlineSectionGridPage(
+                backStack = backStack,
+                sharedTransitionScope = this@SharedTransitionLayout,
+                animatedContentScope = LocalNavAnimatedContentScope.current
+              ).OnlineSectionGridScreen(
+                albumConfig = key.albumConfig
+              )
+            }
+
+            is OnlineSectionImageListPage.OnlineSectionImageListScreenRoute -> NavEntry(key) {
+              OnlineSectionImageListPage(
+                sharedTransitionScope = this@SharedTransitionLayout,
+                animatedContentScope = LocalNavAnimatedContentScope.current
+              ).SectionImageListScreen(
+                name = key.sectionName,
+                id = key.sectionId,
+                albumSourcePath = key.albumSourcePath
+              )
+            }
+
+            else -> NavEntry(key) {
+              Text("Unknown route: $key")
+            }
+          }
         }
-        composable<ExistSectionGridPage.ExistAlbumCoverScreenRoute> {
-          ExistSectionGridPage(navController,
-            this@SharedTransitionLayout,
-            this@composable
-          ).ExistAlbumCoverScreen(it.toRoute<ExistSectionGridPage.ExistAlbumCoverScreenRoute>().album)
-        }
-        composable<SectionImageListPage.SectionImageListScreenRoute> {
-          val route = it.toRoute<SectionImageListPage.SectionImageListScreenRoute>()
-          SectionImageListPage(
-            this@SharedTransitionLayout,
-            this@composable
-          ).SectionImageListScreen(
-              route.sectionName,
-              route.sectionId
-            )
-        }
-        composable<OnlineSectionGridPage.OnlineSectionGridScreenRoute> {
-          val route = it.toRoute<OnlineSectionGridPage.OnlineSectionGridScreenRoute>()
-          OnlineSectionGridPage(navController = navController,
-            this@SharedTransitionLayout,
-            this@composable
-          ).OnlineSectionGridScreen(
-            route.albumConfig.name,
-            route.albumConfig.sourcePath
-          )
-        }
-        composable<OnlineSectionImageListPage.OnlineSectionImageListScreenRoute> {
-          val route = it.toRoute<OnlineSectionImageListPage.OnlineSectionImageListScreenRoute>()
-          OnlineSectionImageListPage(
-            this@SharedTransitionLayout,
-            this@composable
-          ).SectionImageListScreen(
-            name = route.sectionName,
-            id = route.sectionId,
-            albumSourcePath = route.albumSourcePath
-          )
-        }
-      }
+      )
     }
   }
 
