@@ -23,13 +23,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavHostController
 import kotlinx.serialization.Serializable
 import org.knightingal.flow1000.client.beans.PicSectionBean
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 class ExistSectionGridPage(
-  val navController: NavHostController,
+  val backStack: MutableList<Any>,
   val sharedTransitionScope: SharedTransitionScope,
   val animatedContentScope: AnimatedContentScope
 ) {
@@ -86,7 +85,7 @@ class ExistSectionGridPage(
                   cover = picSectionBean.cover ?: ""
                 )
               ) {
-                navController.navigate(SectionImageListPage.SectionImageListScreenRoute(
+                backStack.add(SectionImageListPage.SectionImageListScreenRoute(
                   sectionName = picSectionBean.name,
                   sectionId = picSectionBean.id
                 ))

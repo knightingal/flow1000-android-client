@@ -37,7 +37,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavHostController
 import com.google.gson.Gson
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -56,7 +55,7 @@ import org.knightingal.flow1000.client.util.EnvArgs.Companion.SERVER_IP
 import org.knightingal.flow1000.client.util.EnvArgs.Companion.SERVER_PORT
 
 class OnlineSectionGridPage(
-  val navController: NavHostController,
+  val backStack: MutableList<Any>,
   val sharedTransitionScope: SharedTransitionScope,
   val animatedContentScope: AnimatedContentScope
 ) {
@@ -186,11 +185,10 @@ class OnlineSectionGridPage(
                 }
               }
             ) {
-              navController.navigate(
-                route = OnlineSectionImageListPage.OnlineSectionImageListScreenRoute(
-                  picIndex.name,
-                  picIndex.id,
-                  albumSourcePath
+              backStack.add(OnlineSectionImageListPage.OnlineSectionImageListScreenRoute(
+                picIndex.name,
+                picIndex.id,
+                albumSourcePath
                 )
               )
             }

@@ -49,7 +49,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavHostController
 import com.google.gson.Gson
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -72,9 +71,9 @@ import kotlin.String
 import kotlin.text.replace
 
 class TabMainScreen(
-  val navController: NavHostController,
-  val sharedTransitionScope: SharedTransitionScope,
-  val animatedContentScope: AnimatedContentScope
+  val backStack: MutableList<Any>,
+  val sharedTransitionScope: SharedTransitionScope?,
+  val animatedContentScope: AnimatedContentScope?
 ) {
   @SuppressLint("FrequentlyChangingValue")
   @OptIn(ExperimentalMaterial3Api::class)
@@ -192,7 +191,7 @@ class TabMainScreen(
               ),
 //              sharedKey = "album_${albumConfig.name}"
             ) {
-              navController.navigate(OnlineSectionGridPage.OnlineSectionGridScreenRoute(
+              backStack.add(OnlineSectionGridPage.OnlineSectionGridScreenRoute(
                 album = albumConfig.name,
                 albumSourcePath = albumConfig.sourcePath
               ))
@@ -241,7 +240,7 @@ class TabMainScreen(
               ),
               sharedKey = "album_${albumCover.album}"
             ) {
-              navController.navigate(ExistSectionGridPage.ExistAlbumCoverScreenRoute(album = albumCover.album!!))
+              backStack.add(ExistSectionGridPage.ExistAlbumCoverScreenRoute(album = albumCover.album!!))
             }
           }
         }
