@@ -16,9 +16,9 @@ import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import androidx.navigation3.ui.NavDisplay
 import org.knightingal.flow1000.client.myapplication.ui.theme.Flow1000clientTheme
 
-data object Flow1000Home
 
 class TabMainActivity : ComponentActivity() {
+  data object Flow1000Home
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
