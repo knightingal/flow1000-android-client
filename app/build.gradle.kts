@@ -15,7 +15,8 @@ plugins {
     alias(libs.plugins.android.application)
     id("com.google.devtools.ksp")
     alias(libs.plugins.kotlin.compose)
-    kotlin("plugin.serialization") version "2.3.10"
+//    kotlin("plugin.serialization") version "2.3.10"
+    alias(libs.plugins.jetbrains.kotlin.serialization)
 }
 
 buildscript {
@@ -181,7 +182,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.navigation.compose)
+//    implementation(libs.androidx.navigation.compose)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
@@ -206,8 +207,8 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
     implementation(libs.androidx.constraintlayout)
-    implementation(libs.androidx.navigation.fragment.ktx)
-    implementation(libs.androidx.navigation.ui.ktx)
+//    implementation(libs.androidx.navigation.fragment.ktx)
+//    implementation(libs.androidx.navigation.ui.ktx)
 
     implementation("androidx.webkit:webkit:1.8.0")
     testImplementation(libs.junit)
@@ -220,7 +221,13 @@ dependencies {
     implementation("io.github.awxkee:avif-coder-coil:3.0.0") // or any version above picker from release tags
     implementation(libs.androidx.compose.foundation.layout)
 
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
+
+
+    implementation(libs.androidx.navigation3.ui)
+    implementation(libs.androidx.navigation3.runtime)
+    implementation(libs.androidx.lifecycle.viewmodel.navigation3)
+    implementation(libs.androidx.material3.adaptive.navigation3)
+    implementation(libs.kotlinx.serialization.core)
 
 
 }
