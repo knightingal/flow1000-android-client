@@ -124,15 +124,14 @@ class OnlineSectionGridPage(
       )
     }) { contentPadding ->
       Box(
-//        modifier = with(sharedTransitionScope) {
-//          Modifier
-//            .sharedBounds(
-//              sharedContentState = sharedTransitionScope.rememberSharedContentState("album_${album}"),
-//              animatedVisibilityScope = animatedContentScope,
-//            )
-//            .padding(contentPadding)
-//        },
-        modifier = Modifier.padding(contentPadding),
+        modifier = with(sharedTransitionScope) {
+          Modifier
+            .sharedBounds(
+              sharedContentState = sharedTransitionScope.rememberSharedContentState("album_${albumConfig.name}"),
+              animatedVisibilityScope = animatedContentScope,
+            )
+            .padding(contentPadding)
+        },
         contentAlignment = Alignment.Center
       ) {
         val lazyStaggeredGridState = rememberLazyStaggeredGridState()
@@ -189,7 +188,7 @@ class OnlineSectionGridPage(
               backStack.add(OnlineSectionImageListPage.OnlineSectionImageListScreenRoute(
                 picIndex.name,
                 picIndex.id,
-                albumConfig.sourcePath
+                albumConfig
                 )
               )
             }

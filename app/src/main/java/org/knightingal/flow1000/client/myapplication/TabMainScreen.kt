@@ -189,7 +189,7 @@ class TabMainScreen(
                 coverHeight = albumConfig.coverSection.coverHeight,
                 coverUri = coverUri
               ),
-//              sharedKey = "album_${albumConfig.name}"
+              sharedKey = "album_${albumConfig.name}"
             ) {
               backStack.add(OnlineSectionGridPage.OnlineSectionGridScreenRoute(
 //                album = albumConfig.name,
