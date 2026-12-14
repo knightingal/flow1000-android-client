@@ -109,7 +109,8 @@ class OnlineSectionGridPage(
     val pinIndexList = remember { mutableStateListOf<PicSectionBean>() }
     LaunchedEffect(Unit) {
       CoroutineScope(Dispatchers.IO).launch {
-        pinIndexList.addAll(fetchSectionIndexList(albumConfig.name))
+//        pinIndexList.addAll(fetchSectionIndexList(albumConfig.name))
+        pinIndexList.addAll(albumConfig.preLoadPicSections)
       }
     }
 
