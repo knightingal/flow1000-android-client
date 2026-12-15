@@ -88,7 +88,7 @@ class TabMainActivity : ComponentActivity() {
               ).SectionImageListScreen(
                 name = key.sectionName,
                 id = key.sectionId,
-                albumSourcePath = key.albumSourcePath
+                albumConfig = key.albumConfig
               )
             }
 

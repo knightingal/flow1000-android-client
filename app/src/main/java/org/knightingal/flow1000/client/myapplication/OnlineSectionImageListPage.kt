@@ -41,6 +41,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
+import org.knightingal.flow1000.client.beans.AlbumConfig
 import org.knightingal.flow1000.client.beans.ImgDetail
 import org.knightingal.flow1000.client.beans.SectionInfoBean
 import org.knightingal.flow1000.client.util.EnvArgs.Companion.PROTOCOL_PREFIX
@@ -53,11 +54,11 @@ class OnlineSectionImageListPage(
 ) {
 
   @Serializable
-  data class OnlineSectionImageListScreenRoute(val sectionName: String, val sectionId: Long, val albumSourcePath: String)
+  data class OnlineSectionImageListScreenRoute(val sectionName: String, val sectionId: Long, val albumConfig: AlbumConfig)
 
   @OptIn(ExperimentalMaterial3Api::class)
   @Composable
-  fun SectionImageListScreen(name: String, id: Long, albumSourcePath: String) {
+  fun SectionImageListScreen(name: String, id: Long, albumConfig: AlbumConfig) {
     val picList: MutableList<ImgDetail> = remember { mutableStateListOf() } // Placeholder for actual data retrieval
 
     LaunchedEffect(Unit) {
@@ -110,7 +111,7 @@ class OnlineSectionImageListPage(
                   name = name,
                   width = picInfoBean.width,
                   height = picInfoBean.height,
-                  coverUri = "${PROTOCOL_PREFIX}//${SERVER_IP}:${SERVER_PORT}/linux1000/${albumSourcePath}/${name}/${
+                  coverUri = "${PROTOCOL_PREFIX}//${SERVER_IP}:${SERVER_PORT}/linux1000/${albumConfig.sourcePath}/${name}/${
                     picInfoBean.name.replace(".bin", "")
                   }"
                 )
