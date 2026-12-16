@@ -182,7 +182,6 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
-//    implementation(libs.androidx.navigation.compose)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
@@ -200,15 +199,11 @@ dependencies {
     // optional - Paging 3 Integration
     implementation(libs.androidx.room.paging)
 
-//    implementation(project(":flutter"))
-
     // android default dependencies
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
     implementation(libs.androidx.constraintlayout)
-//    implementation(libs.androidx.navigation.fragment.ktx)
-//    implementation(libs.androidx.navigation.ui.ktx)
 
     implementation("androidx.webkit:webkit:1.8.0")
     testImplementation(libs.junit)
@@ -221,13 +216,19 @@ dependencies {
     implementation("io.github.awxkee:avif-coder-coil:3.0.0") // or any version above picker from release tags
     implementation(libs.androidx.compose.foundation.layout)
 
-
-
     implementation(libs.androidx.navigation3.ui)
     implementation(libs.androidx.navigation3.runtime)
     implementation(libs.androidx.lifecycle.viewmodel.navigation3)
     implementation(libs.androidx.material3.adaptive.navigation3)
     implementation(libs.kotlinx.serialization.core)
 
+    val paging_version = "3.5.3"
 
+    // Needed for Android Views and LiveData. Optional if only using
+    // paging-compose
+    implementation("androidx.paging:paging-runtime:$paging_version")
+    // Needed to collect PagingData flows in Jetpack Compose
+    implementation("androidx.paging:paging-compose:$paging_version")
+    // Needed to test PagingSource and PagingData transformations in isolation
+    testImplementation("androidx.paging:paging-testing:$paging_version")
 }
