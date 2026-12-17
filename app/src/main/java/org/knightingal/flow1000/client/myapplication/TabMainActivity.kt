@@ -14,11 +14,13 @@ import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import androidx.navigation3.ui.NavDisplay
+import org.knightingal.flow1000.client.myapplication.pagingload.MessageScreen
 import org.knightingal.flow1000.client.myapplication.ui.theme.Flow1000clientTheme
 
 
 class TabMainActivity : ComponentActivity() {
   data object Flow1000Home
+  data object Flow1000Settings
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
@@ -50,6 +52,9 @@ class TabMainActivity : ComponentActivity() {
               ).MainScreen(
                 modifier = modifier,
               )
+            }
+            is Flow1000Settings -> NavEntry(key) {
+              MessageScreen()
             }
             is ExistSectionGridPage.ExistAlbumCoverScreenRoute -> NavEntry(key) {
               ExistSectionGridPage(

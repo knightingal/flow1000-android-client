@@ -30,7 +30,12 @@ import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridS
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
@@ -84,7 +89,19 @@ class TabMainScreen(
 
     Scaffold(modifier = modifier, topBar = {
       TopAppBar(
-        title = { Text("Flow1000 Client") }
+        title = { Text("Flow1000 Client") },
+        actions = {
+          IconButton(onClick = {
+            backStack.add(TabMainActivity.Flow1000Settings)
+          }) {
+            Icon(
+              imageVector = Icons.Filled.Settings,
+              contentDescription = "Localized description"
+            )
+          }
+
+
+        }
       )
     }) { contentPadding ->
       Column(modifier = Modifier.padding(contentPadding)) {
