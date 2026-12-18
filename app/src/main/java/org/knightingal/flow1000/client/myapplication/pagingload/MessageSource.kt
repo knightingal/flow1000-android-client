@@ -1,16 +1,18 @@
 package org.knightingal.flow1000.client.myapplication.pagingload
 
+import android.util.Log
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
 
 class ExampleBackendService {
   data class SearchResponse(val users: List<Message>)
 
-  suspend fun searchUsers(query: String, page: Int): SearchResponse {
+  suspend fun searchUsers(query: String, page: Int, loadSize: Int): SearchResponse {
     // Simulate a network request to fetch users based on the query and page number.
     // Replace this with your actual backend API call.
-    val users = List(20) { index ->
-      Message(id = (page - 1) * 20 + index, text = "User ${(page - 1) * 20 + index} for query '$query'")
+    Log.d("ExampleBackendService", "Fetching users for query: $query, page: $page, load size: $loadSize")
+    val users = List(loadSize) { index ->
+      Message(id = (page - 1) * loadSize + index, text = "User ${(page - 1) * loadSize + index} for query '$query'")
     }
     return SearchResponse(users)
   }
@@ -35,7 +37,8 @@ class ExamplePagingSource(
     try {
       // Start refresh at page 1 if undefined.
       val nextPageNumber = params.key ?: 1
-      val response = backend.searchUsers(query, nextPageNumber)
+      Log.d("ExamplePagingSource", "Loading page: $nextPageNumber for query: $query, load size: ${params.loadSize}")
+      val response = backend.searchUsers(query, nextPageNumber, params.loadSize)
       return LoadResult.Page(
         data = response.users,
         prevKey = null, // Only paging forward.
