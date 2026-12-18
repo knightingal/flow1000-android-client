@@ -18,7 +18,7 @@ class MessageViewModel(
       pageSize = 20,
       // Load 3 pages initially so the user can scroll immediately without
       // hitting a loading state.
-      initialLoadSize = 60,
+      initialLoadSize = 20,
       // Fetch the next page far enough ahead of the scroll position to
       // avoid visible pauses.
       prefetchDistance = 20,
