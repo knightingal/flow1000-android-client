@@ -9,8 +9,8 @@ import androidx.paging.cachedIn
 import kotlinx.coroutines.flow.Flow
 
 class MessageViewModel(
-  private val backend: ExampleBackendService,
-  private val query: String
+  private val backend: ExampleBackendService = ExampleBackendService(),
+  private val query: String = "default query"
 ) : ViewModel() {
 
   val userPagingFlow: Flow<PagingData<Message>> = Pager(
