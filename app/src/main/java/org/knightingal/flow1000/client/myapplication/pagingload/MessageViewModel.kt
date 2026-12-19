@@ -15,13 +15,13 @@ class MessageViewModel(
 
   val userPagingFlow: Flow<PagingData<Message>> = Pager(
     config = PagingConfig(
-      pageSize = 20,
+      pageSize = 60,
       // Load 3 pages initially so the user can scroll immediately without
       // hitting a loading state.
-      initialLoadSize = 20,
+      initialLoadSize = 60,
       // Fetch the next page far enough ahead of the scroll position to
       // avoid visible pauses.
-      prefetchDistance = 20,
+      prefetchDistance = 60,
       enablePlaceholders = true
     ),
     initialKey = 1,
