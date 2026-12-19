@@ -3,18 +3,29 @@ package org.knightingal.flow1000.client.myapplication.pagingload
 import android.util.Log
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
+import com.google.gson.Gson
+import io.ktor.client.HttpClient
+import io.ktor.client.call.body
+import io.ktor.client.engine.cio.CIO
+import io.ktor.client.request.get
+import org.knightingal.flow1000.client.beans.PicSectionBean
+import org.knightingal.flow1000.client.util.EnvArgs.Companion.PROTOCOL_PREFIX
+import org.knightingal.flow1000.client.util.EnvArgs.Companion.SERVER_IP
+import org.knightingal.flow1000.client.util.EnvArgs.Companion.SERVER_PORT
+
 
 class ExampleBackendService {
-  data class SearchResponse(val users: List<Message>)
+  data class SearchResponse(val users: List<Message>, val totalCount: Long)
+  data class PageableSectionResponse(val content: List<PicSectionBean>, val totalElements: Long)
 
   suspend fun searchUsers(query: String, page: Int, loadSize: Int): SearchResponse {
-    // Simulate a network request to fetch users based on the query and page number.
-    // Replace this with your actual backend API call.
     Log.d("ExampleBackendService", "Fetching users for query: $query, page: $page, load size: $loadSize")
-    val users = List(loadSize) { index ->
-      Message(id = (page - 1) * loadSize + index, text = "User ${(page - 1) * loadSize + index} for query '$query'")
-    }
-    return SearchResponse(users)
+    val stringUrl = "${PROTOCOL_PREFIX}//${SERVER_IP}:${SERVER_PORT}/local1000/picIndexAjax?album=1000&page=$page&pageSize=$loadSize"
+    val client = HttpClient(CIO)
+    val response: String = client.get(stringUrl).body()
+    val sectionResponse = Gson().fromJson(response, PageableSectionResponse::class.java)
+    val sectionList = sectionResponse.content.map { Message(it.id.toInt(), it.name) }.toList()
+    return SearchResponse(sectionList, sectionResponse.totalElements)
   }
 }
 
@@ -22,14 +33,6 @@ class ExamplePagingSource(
   val backend: ExampleBackendService,
   val query: String
 ) : PagingSource<Int, Message>() {
-  init {
-    // The data source is expected to be immutable.
-    // Invalidate PagingSource if data source
-    // has updated.
-//    backend.addDatabaseOnChangedListener {
-//      invalidate()
-//    }
-  }
 
   override suspend fun load(
     params: LoadParams<Int>
