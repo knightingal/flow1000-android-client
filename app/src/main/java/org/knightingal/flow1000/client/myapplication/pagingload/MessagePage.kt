@@ -40,7 +40,7 @@ fun MessageList(flow: Flow<PagingData<Message>>) {
 @Composable
 fun MessageRow(message: Message) {
   // Display the message content
-  Text(text = message.text)
+  Text(text = "${message.id}: ${message.text}")
 }
 
 @Composable
