@@ -1,4 +1,4 @@
-package org.knightingal.flow1000.client.myapplication
+package org.knightingal.flow1000.client.myapplication.onlinesectiongrid
 
 import android.content.ComponentName
 import android.content.Context
@@ -50,12 +50,15 @@ import kotlinx.serialization.Serializable
 import org.knightingal.flow1000.client.beans.AlbumConfig
 import org.knightingal.flow1000.client.beans.PicSectionBean
 import org.knightingal.flow1000.client.beans.PicSectionData
+import org.knightingal.flow1000.client.myapplication.AlbumCoverCard
+import org.knightingal.flow1000.client.myapplication.CardCover
+import org.knightingal.flow1000.client.myapplication.OnlineSectionImageListPage
 import org.knightingal.flow1000.client.services.DownloadService
 import org.knightingal.flow1000.client.util.EnvArgs.Companion.PROTOCOL_PREFIX
 import org.knightingal.flow1000.client.util.EnvArgs.Companion.SERVER_IP
 import org.knightingal.flow1000.client.util.EnvArgs.Companion.SERVER_PORT
 
-class OnlineSectionGridPage(
+class Page(
   val backStack: MutableList<Any>,
   val sharedTransitionScope: SharedTransitionScope,
   val animatedContentScope: AnimatedContentScope
@@ -184,10 +187,11 @@ class OnlineSectionGridPage(
                 }
               }
             ) {
-              backStack.add(OnlineSectionImageListPage.OnlineSectionImageListScreenRoute(
-                picIndex.name,
-                picIndex.id,
-                albumConfig
+              backStack.add(
+                OnlineSectionImageListPage.OnlineSectionImageListScreenRoute(
+                  picIndex.name,
+                  picIndex.id,
+                  albumConfig
                 )
               )
             }

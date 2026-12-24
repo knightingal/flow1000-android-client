@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import androidx.navigation3.ui.NavDisplay
+import org.knightingal.flow1000.client.myapplication.onlinesectiongrid.Page
 import org.knightingal.flow1000.client.myapplication.pagingload.MessageScreen
 import org.knightingal.flow1000.client.myapplication.ui.theme.Flow1000clientTheme
 
@@ -76,8 +77,8 @@ class TabMainActivity : ComponentActivity() {
               )
             }
 
-            is OnlineSectionGridPage.OnlineSectionGridScreenRoute -> NavEntry(key) {
-              OnlineSectionGridPage(
+            is Page.OnlineSectionGridScreenRoute -> NavEntry(key) {
+              Page(
                 backStack = backStack,
                 sharedTransitionScope = this@SharedTransitionLayout,
                 animatedContentScope = LocalNavAnimatedContentScope.current
