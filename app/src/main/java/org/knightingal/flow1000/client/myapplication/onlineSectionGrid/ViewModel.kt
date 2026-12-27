@@ -1,4 +1,4 @@
-package org.knightingal.flow1000.client.myapplication.onlinesectiongrid
+package org.knightingal.flow1000.client.myapplication.onlineSectionGrid
 
 import androidx.lifecycle.viewModelScope
 import androidx.paging.Pager

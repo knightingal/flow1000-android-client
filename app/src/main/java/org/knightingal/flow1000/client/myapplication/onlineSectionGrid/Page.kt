@@ -1,4 +1,4 @@
-package org.knightingal.flow1000.client.myapplication.onlinesectiongrid
+package org.knightingal.flow1000.client.myapplication.onlineSectionGrid
 
 import android.content.ComponentName
 import android.content.Context

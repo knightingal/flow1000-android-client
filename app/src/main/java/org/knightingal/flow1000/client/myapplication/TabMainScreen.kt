@@ -65,7 +65,7 @@ import org.knightingal.flow1000.client.beans.AlbumConfig
 import org.knightingal.flow1000.client.beans.PicSectionBean
 import org.knightingal.flow1000.client.beans.PicSectionData
 import org.knightingal.flow1000.client.myapplication.TabMainActivity.Destination
-import org.knightingal.flow1000.client.myapplication.onlinesectiongrid.Page
+import org.knightingal.flow1000.client.myapplication.onlineSectionGrid.Page
 import org.knightingal.flow1000.client.services.DownloadService
 import org.knightingal.flow1000.client.services.ProcessCounter
 import org.knightingal.flow1000.client.util.EnvArgs.Companion.PROTOCOL_PREFIX
