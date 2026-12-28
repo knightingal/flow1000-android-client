@@ -107,6 +107,7 @@ class Page(
   @Composable
   fun OnlineSectionGridScreen(
     albumConfig: AlbumConfig,
+    viewModel: ViewModel = ViewModel(backendService = SectionBackendService(), album = albumConfig.name)
   ) {
     val ctx = LocalContext.current
     val pinIndexList = remember { mutableStateListOf<PicSectionBean>() }
