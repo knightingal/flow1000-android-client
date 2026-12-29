@@ -6,14 +6,14 @@ import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import kotlinx.coroutines.flow.Flow
-import org.knightingal.flow1000.client.myapplication.pagingload.Message
+import org.knightingal.flow1000.client.beans.PicSectionBean
 
 class ViewModel(
   private val backendService: SectionBackendService,
   private val album: String = "1000"
 ) : androidx.lifecycle.ViewModel() {
 
-  val userPagingFlow: Flow<PagingData<Message>> = Pager(
+  val userPagingFlow: Flow<PagingData<PicSectionBean>> = Pager(
     config = PagingConfig(
       pageSize = 60,
       // Load 3 pages initially so the user can scroll immediately without

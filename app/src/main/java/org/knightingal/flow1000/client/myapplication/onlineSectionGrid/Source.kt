@@ -9,7 +9,6 @@ import io.ktor.client.call.body
 import io.ktor.client.engine.cio.CIO
 import io.ktor.client.request.get
 import org.knightingal.flow1000.client.beans.PicSectionBean
-import org.knightingal.flow1000.client.myapplication.pagingload.Message
 import org.knightingal.flow1000.client.util.EnvArgs.Companion.PROTOCOL_PREFIX
 import org.knightingal.flow1000.client.util.EnvArgs.Companion.SERVER_IP
 import org.knightingal.flow1000.client.util.EnvArgs.Companion.SERVER_PORT
@@ -17,18 +16,18 @@ import org.knightingal.flow1000.client.util.EnvArgs.Companion.SERVER_PORT
 class Source(
   val backend: SectionBackendService,
   val query: String
-) : PagingSource<Int, Message>() {
+) : PagingSource<Int, PicSectionBean>() {
 
   override suspend fun load(
     params: LoadParams<Int>
-  ): LoadResult<Int, Message> {
+  ): LoadResult<Int, PicSectionBean> {
     try {
       // Start refresh at page 1 if undefined.
       val nextPageNumber = params.key ?: 1
       Log.d("ExamplePagingSource", "Loading page: $nextPageNumber for query: $query, load size: ${params.loadSize}")
-      val response = backend.searchSection(query, nextPageNumber, params.loadSize)
+      val response: SectionBackendService.PageableSectionResponse = backend.searchSection(query, nextPageNumber, params.loadSize)
       return LoadResult.Page(
-        data = response.users,
+        data = response.content,
         prevKey = null, // Only paging forward.
         nextKey = nextPageNumber + 1
       )
@@ -40,7 +39,7 @@ class Source(
     }
   }
 
-  override fun getRefreshKey(state: PagingState<Int, Message>): Int? {
+  override fun getRefreshKey(state: PagingState<Int, PicSectionBean>): Int? {
     // Try to find the page key of the closest page to anchorPosition from
     // either the prevKey or the nextKey; you need to handle nullability
     // here.
@@ -56,16 +55,14 @@ class Source(
 }
 
 class SectionBackendService {
-  data class SearchResponse(val users: List<Message>, val totalCount: Long)
   data class PageableSectionResponse(val content: List<PicSectionBean>, val totalElements: Long)
 
-  suspend fun searchSection(album: String, page: Int, loadSize: Int): SearchResponse {
+  suspend fun searchSection(album: String, page: Int, loadSize: Int): PageableSectionResponse {
     Log.d("SectionBackendService", "Fetching section for album: $album, page: $page, load size: $loadSize")
     val stringUrl = "${PROTOCOL_PREFIX}//${SERVER_IP}:${SERVER_PORT}/local1000/picIndexAjax?album=$album&page=$page&pageSize=$loadSize"
     val client = HttpClient(CIO)
     val response: String = client.get(stringUrl).body()
     val sectionResponse = Gson().fromJson(response, PageableSectionResponse::class.java)
-    val sectionList = sectionResponse.content.map { Message(it.id.toInt(), it.name) }.toList()
-    return SearchResponse(sectionList, sectionResponse.totalElements)
+    return sectionResponse
   }
 }
