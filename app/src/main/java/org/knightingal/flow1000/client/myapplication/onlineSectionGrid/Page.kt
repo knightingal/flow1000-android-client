@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
-import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Favorite
@@ -30,13 +29,12 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults.topAppBarColors
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.paging.compose.LazyPagingItems
+import androidx.paging.compose.collectAsLazyPagingItems
 import com.google.gson.Gson
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -109,13 +107,10 @@ class Page(
     albumConfig: AlbumConfig,
     viewModel: ViewModel = ViewModel(backendService = SectionBackendService(), album = albumConfig.name)
   ) {
+    val sectionFlow = viewModel.userPagingFlow
+    val sectionBeanItems: LazyPagingItems<PicSectionBean> = sectionFlow.collectAsLazyPagingItems()
+
     val ctx = LocalContext.current
-    val pinIndexList = remember { mutableStateListOf<PicSectionBean>() }
-    LaunchedEffect(Unit) {
-      CoroutineScope(Dispatchers.IO).launch {
-        pinIndexList.addAll(albumConfig.preLoadPicSections)
-      }
-    }
 
     Scaffold(modifier = Modifier.fillMaxSize(), topBar = {
       TopAppBar(
@@ -147,7 +142,11 @@ class Page(
           horizontalArrangement = Arrangement.spacedBy(4.dp),
           modifier = Modifier.fillMaxSize().padding(horizontal = 4.dp, vertical = 0.dp),
         ) {
-          items(pinIndexList) { picIndex: PicSectionBean ->
+          items(
+            sectionBeanItems.itemCount,
+            key = { sectionBeanItems[it]!!.id }
+          ) { index ->
+            val picIndex = sectionBeanItems[index] ?: return@items
             val cover = OnlineSectionCover(
               name = picIndex.name,
               width = picIndex.coverWidth,
@@ -168,10 +167,10 @@ class Page(
                     scheduleDownloadSectionTask(ctx, picIndex)
                     CoroutineScope(Dispatchers.IO).launch {
                       subscribeSectionById(picIndex.id)
-                      fetchSectionIndexList(albumConfig.name).let { newList ->
-                        pinIndexList.clear()
-                        pinIndexList.addAll(newList)
-                      }
+//                      fetchSectionIndexList(albumConfig.name).let { newList ->
+//                        pinIndexList.clear()
+//                        pinIndexList.addAll(newList)
+//                      }
                     }
                   }) {
                     val iconVec = if (picIndex.clientStatus == PicSectionBean.ClientStatus.NONE)
