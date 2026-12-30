@@ -10,18 +10,18 @@ import org.knightingal.flow1000.client.beans.PicSectionBean
 
 class ViewModel(
   private val backendService: SectionBackendService,
-  private val album: String = "1000"
+  private val album: String
 ) : androidx.lifecycle.ViewModel() {
 
   val userPagingFlow: Flow<PagingData<PicSectionBean>> = Pager(
     config = PagingConfig(
-      pageSize = 60,
+      pageSize = 10,
       // Load 3 pages initially so the user can scroll immediately without
       // hitting a loading state.
-      initialLoadSize = 60,
+      initialLoadSize = 10,
       // Fetch the next page far enough ahead of the scroll position to
       // avoid visible pauses.
-      prefetchDistance = 60,
+      prefetchDistance = 10,
       enablePlaceholders = true
     ),
     initialKey = 1,
