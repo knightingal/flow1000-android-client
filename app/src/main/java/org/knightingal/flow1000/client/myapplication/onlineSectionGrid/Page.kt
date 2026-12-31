@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
+import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Favorite
@@ -29,6 +30,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults.topAppBarColors
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -109,6 +113,7 @@ class Page(
   ) {
     val sectionFlow = viewModel.userPagingFlow
     val sectionBeanItems: LazyPagingItems<PicSectionBean> = sectionFlow.collectAsLazyPagingItems()
+    val sectionList = remember { albumConfig.preLoadPicSections.toMutableStateList() }
 
     val ctx = LocalContext.current
 
@@ -143,10 +148,11 @@ class Page(
           modifier = Modifier.fillMaxSize().padding(horizontal = 4.dp, vertical = 0.dp),
         ) {
           items(
-            sectionBeanItems.itemCount,
-            key = { sectionBeanItems[it]!!.id }
-          ) { index ->
-            val picIndex = sectionBeanItems[index] ?: return@items
+            sectionList
+//            sectionBeanItems.itemCount,
+//            key = { sectionBeanItems[it]!!.id }
+          ) { item ->
+            val picIndex = item
             val cover = OnlineSectionCover(
               name = picIndex.name,
               width = picIndex.coverWidth,
